@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameZone — Mini-Jeux</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Feuille de style CSS externe -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo">GAME<span>ZONE</span></div>
+    <div class="header-score">
+      <div class="score-pill">⭐ <span class="val" id="hdr-score">0</span> pts</div>
+      <div class="level-badge" id="hdr-level">DÉBUTANT</div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <h1 class="hero-title">MINI-JEUX</h1>
+    <p class="hero-sub">Joue · Progresse · Domine</p>
+  </div>
+
+  <!-- ===== STATS ===== -->
+  <div class="stats-bar">
+    <div class="stat-card blue">
+      <div class="stat-val blue" id="stat-score">0</div>
+      <div class="stat-lbl">Score Total</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-val orange" id="stat-wins">0</div>
+      <div class="stat-lbl">Victoires</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-val purple" id="stat-games">0</div>
+      <div class="stat-lbl">Parties</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-val gold" id="stat-badges">0</div>
+      <div class="stat-lbl">Badges</div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION PRINCIPALE ===== -->
+  <div class="section">
+
+    <!-- XP / NIVEAU -->
+    <div class="xp-section">
+      <div class="xp-header">
+        <div class="xp-level" id="xp-level-name">🎮 DÉBUTANT</div>
+        <div class="xp-nums"><span id="xp-cur">0</span> / <span id="xp-max">100</span> XP</div>
+      </div>
+      <div class="xp-bar-bg">
+        <div class="xp-bar-fill" id="xp-fill" style="width:0%"></div>
+      </div>
+      <div class="level-tiers">
+        <div class="tier active" id="tier-0">🎮 DÉBUTANT</div>
+        <div class="tier" id="tier-1">⚔️ APPRENTI</div>
+        <div class="tier" id="tier-2">🏆 CONFIRMÉ</div>
+        <div class="tier" id="tier-3">💎 EXPERT</div>
+        <div class="tier" id="tier-4">👑 PRO</div>
+      </div>
+    </div>
+
+    <!-- MENU DES JEUX -->
+    <div class="section-title">Choisir un jeu</div>
+    <div class="game-menu">
+
+      <div class="game-card ppc" onclick="openGame('ppc')">
+        <div class="game-icon">✊</div>
+        <div class="game-name">Pierre / Papier / Ciseaux</div>
+        <div class="game-desc">Affronte l'IA dans ce classique du jeu de mains. Tes réflexes contre les probabilités.</div>
+        <div class="game-pts">+10 pts / victoire</div>
+      </div>
+
+      <div class="game-card quiz" onclick="openGame('quiz')">
+        <div class="game-icon">🧠</div>
+        <div class="game-name">Quiz Gaming</div>
+        <div class="game-desc">Teste tes connaissances sur l'univers du jeu vidéo. 10 questions, chrono serré.</div>
+        <div class="game-pts">+15 pts / bonne réponse</div>
+      </div>
+
+      <div class="game-card memory" onclick="openGame('memory')">
+        <div class="game-icon">🃏</div>
+        <div class="game-name">Memory</div>
+        <div class="game-desc">Retourne les cartes, trouve les paires. La mémoire photographique c'est un don.</div>
+        <div class="game-pts">+5 pts / paire trouvée</div>
+      </div>
+
+    </div>
+
+    <!-- PANEL : PIERRE / PAPIER / CISEAUX -->
+    <div class="panel" id="panel-ppc">
+      <div class="panel-header">
+        <div class="panel-title">✊ Pierre / Papier / Ciseaux</div>
+        <button class="btn-close" onclick="closeGame('ppc')">✕ Fermer</button>
+      </div>
+      <div class="ppc-score-row" style="margin-bottom:20px">
+        <div class="ppc-score-item"><div class="n w" id="ppc-w">0</div><div class="t">Victoires</div></div>
+        <div class="ppc-score-item"><div class="n d" id="ppc-d">0</div><div class="t">Égalités</div></div>
+        <div class="ppc-score-item"><div class="n l" id="ppc-l">0</div><div class="t">Défaites</div></div>
+      </div>
+      <div class="ppc-choices">
+        <button class="ppc-btn" onclick="playPPC('pierre')">✊<div class="label">PIERRE</div></button>
+        <button class="ppc-btn" onclick="playPPC('papier')">🤚<div class="label">PAPIER</div></button>
+        <button class="ppc-btn" onclick="playPPC('ciseaux')">✌️<div class="label">CISEAUX</div></button>
+      </div>
+      <div class="ppc-arena">
+        <div class="ppc-side"><div class="who">Toi</div><div class="choice" id="ppc-player">❓</div></div>
+        <div class="ppc-vs">VS</div>
+        <div class="ppc-side"><div class="who">IA</div><div class="choice" id="ppc-ia">❓</div></div>
+      </div>
+      <div class="ppc-result" id="ppc-result"></div>
+    </div>
+
+    <!-- PANEL : QUIZ -->
+    <div class="panel" id="panel-quiz">
+      <div class="panel-header">
+        <div class="panel-title">🧠 Quiz Gaming</div>
+        <button class="btn-close" onclick="closeGame('quiz')">✕ Fermer</button>
+      </div>
+      <div id="quiz-content">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-prog" style="width:0%"></div>
+        </div>
+        <div class="quiz-q-num" id="quiz-qnum">Question 1 / 10</div>
+        <div class="quiz-question" id="quiz-question">Chargement…</div>
+        <div class="quiz-options" id="quiz-opts"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+      <div id="quiz-end" style="display:none" class="quiz-end">
+        <div class="quiz-end-score" id="quiz-end-score">0 / 10</div>
+        <div class="quiz-end-msg" id="quiz-end-msg"></div>
+        <button class="btn btn-orange" onclick="startQuiz()">Rejouer</button>
+      </div>
+    </div>
+
+    <!-- PANEL : MEMORY -->
+    <div class="panel" id="panel-memory">
+      <div class="panel-header">
+        <div class="panel-title">🃏 Memory</div>
+        <button class="btn-close" onclick="closeGame('memory')">✕ Fermer</button>
+      </div>
+      <div class="mem-info">
+        <span>Coups : <b id="mem-moves">0</b></span>
+        <span>Paires : <b id="mem-pairs">0</b> / 8</span>
+      </div>
+      <div class="memory-board" id="mem-board"></div>
+      <div style="text-align:center;margin-top:10px">
+        <button class="btn btn-purple" onclick="initMemory()">🔄 Nouvelle partie</button>
+      </div>
+      <div id="mem-end" style="display:none;text-align:center;margin-top:16px">
+        <div class="mem-end-score" id="mem-end-txt"></div>
+      </div>
+    </div>
+
+    <!-- BADGES -->
+    <div class="section-title" style="margin-top:20px">Badges &amp; Récompenses</div>
+    <div class="badges-grid" id="badges-grid"></div>
+
+  </div><!-- /section -->
+</div><!-- /app -->
+
+<!-- Notification toast -->
+<div id="toast"></div>
+
+<!-- Script JavaScript externe -->
+<script src="script.js"></script>
+
+</body>
+</html>
